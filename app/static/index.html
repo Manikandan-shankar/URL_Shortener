@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+</head>
+<body>
+
+    <h2>URL Shortener</h2>
+
+    <form id="urlForm">
+        <label>Enter URL:</label>
+        <input type="url" id="long_url" name="long_url" required>
+        <button type="submit">Shorten</button>
+    </form>
+
+    <div id="result" style="display: none;">
+        <h3>Generated Short URL:</h3>
+
+        <a id="short_url" target="_blank"></a>
+
+        <button onclick="copyURL()">Copy URL</button>
+    </div>
+
+    <script>
+        document.getElementById("urlForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const formData = new FormData(this);
+
+            const response = await fetch("/shorten", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            const link = document.getElementById("short_url");
+
+            link.href = data.short_url;
+            link.textContent = data.short_url;
+
+            document.getElementById("result").style.display = "block";
+        });
+
+        function copyURL() {
+
+            const url = document.getElementById("short_url").textContent;
+
+            navigator.clipboard.writeText(url);
+
+            alert("URL copied successfully!");
+        }
+    </script>
+
+</body>
+</html>

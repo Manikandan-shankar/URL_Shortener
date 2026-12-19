@@ -1,0 +1,14 @@
+# Database credentials
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+url_shortner/
+venv/
+.venv/
+
+# VS Code
+.vscode/
